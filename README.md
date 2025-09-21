@@ -59,7 +59,7 @@ Configure containerd:
 
 ```bash
 sudo nano /etc/containerd/config.toml
-# (replace content with recommended config.toml)
+# (replace content with recommended config.toml in same repo)
 sudo systemctl restart containerd
 ```
 
