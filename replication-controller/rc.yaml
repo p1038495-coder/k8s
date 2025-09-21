@@ -1,4 +1,16 @@
-apiVersion:
-kind:
+apiVersion: v1
+kind: ReplicationController
 metadata:
+  name: myapp-rc
+  labels:
+    app: myapp
+    type: front-end
 spec:
+  template:
+    metadata:
+      app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx   
+
