@@ -1,0 +1,6 @@
+#add env in container sertion
+      containers:
+        - name: weave
+          env:
+            - name: IPALLOC_RANGE
+              value: 10.10.0.0/16 # Replace with your chosen CIDR
