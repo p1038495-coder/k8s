@@ -1,16 +1,21 @@
 apiVersion: v1
 kind: ReplicationController
 metadata:
-  name: myapp-rc
+  name: rc-name
   labels:
-    app: myapp
-    type: front-end
+    environment: production
+    app: nginx
 spec:
   template:
     metadata:
-      app: nginx
+      name: nginx-pod
+      labels:
+        environment: production
+        app: nginx
     spec:
       containers:
-        - name: nginx
-          image: nginx   
-
+      - name: nginx
+        image: nginx:1.14.2
+        ports:
+        - containerPort: 8080
+  replicas: 3
