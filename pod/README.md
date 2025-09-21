@@ -28,7 +28,7 @@ w2     Ready    worker          57m   v1.31.13
 kubectl run nginx --image=nginx
 ```
 
-## 3. Check Pod Status
+## 3. Check Pod Status (command use to check pod)
 
 ```bash
 kubectl get pod
