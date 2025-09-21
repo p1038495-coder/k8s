@@ -1,6 +1,4 @@
----
 
-````markdown
 # Quickly Set Up a Multi-Node Kubernetes Cluster on Ubuntu
 
 This guide walks you through setting up a Kubernetes cluster on **Ubuntu 24.04** using **kubeadm**, **containerd** as the container runtime, and **Weave Net** as the networking plugin.  
@@ -158,16 +156,5 @@ NAME     STATUS   ROLES           AGE   VERSION
 cp       Ready    control-plane   7m    v1.31.1
 w1       Ready    <none>          60s   v1.31.1
 w2       Ready    <none>          50s   v1.31.1
-```
-
----
-
-
----
-
-```
-
----
-
 ```
 
