@@ -6,7 +6,7 @@ metadata:
     app: myapp-rs-label
     type: front-end
 spec:
-  replicas: 7 #kubectl scale --replicas=8 -f rs.yml (command will override entry in this file)
+  replicas: 5 #kubectl scale --replicas=8 -f rs.yml (command will override entry in this file)
   selector:
     matchLabels:
       type: front-end  # such more options are available in rs that rc don't have
@@ -26,5 +26,12 @@ spec:
 #root@cp:~/k8s/replicaset# 
 #root@cp:~/k8s/replicaset# kubectl scale --replicas=7 replicaset myapp-rs 
 #replicaset.apps/myapp-rs scaled
+#root@cp:~/k8s/replicaset# kubectl get replicaset
+#root@cp:~/k8s/replicaset# kubectl get rs
+#root@cp:~/k8s/replicaset# kubectl delete rs myapp-rs
+#root@cp:~/k8s/replicaset# kubectl apply -f rs.yml 
+#root@cp:~/k8s/replicaset# sed -i 's/replicas: 7/replicas: 5/g' rs.yml 
+#root@cp:~/k8s/replicaset# kubectl replace -f rs.yml 
+
 
  
