@@ -33,6 +33,3 @@ spec:
 #root@cp:~/k8s/replicaset# sed -i 's/replicas: 7/replicas: 5/g' rs.yml 
 #root@cp:~/k8s/replicaset# kubectl replace -f rs.yml 
 #kubectl edit rs  new-replica-set
-
-
- 
