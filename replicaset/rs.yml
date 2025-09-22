@@ -1,23 +1,30 @@
 apiVersion: apps/v1
-kind: replicaSet
+kind: ReplicaSet
 metadata:
   name: myapp-rs
   labels:
-    app: myapp
+    app: myapp-rs-label
     type: front-end
 spec:
-  replicas: 3
+  replicas: 7 #kubectl scale --replicas=8 -f rs.yml (command will override entry in this file)
+  selector:
+    matchLabels:
+      type: front-end  # such more options are available in rs that rc don't have
   template:
     metadata:
       name: nginx-pod
       labels:
-        environment: production
-        app: nginx
+        type: front-end
     spec:
       containers:
       - name: nginx
         image: nginx:1.14.2
-        ports:
-        - containerPort: 8080
 
 
+#root@cp:~/k8s/replicaset# kubectl scale --replicas=6 ReplicaSet myapp-rs 
+#replicaset.apps/myapp-rs scaled
+#root@cp:~/k8s/replicaset# 
+#root@cp:~/k8s/replicaset# kubectl scale --replicas=7 replicaset myapp-rs 
+#replicaset.apps/myapp-rs scaled
+
+ 
