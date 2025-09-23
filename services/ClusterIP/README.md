@@ -146,8 +146,4 @@ curl 10.97.140.207:80
 
 ✅ **ClusterIP service successfully created and tested!**
 
-```
-
-Do you want me to also include a **diagram (YAML + pods + ClusterIP)** in the README to visually explain how the service routes traffic?
-```
 
