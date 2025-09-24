@@ -7,7 +7,7 @@ spec:
     nodeAffinity:
       requiredDuringSchedulingIgnoredDuringExecution: #label match mandatory during schedule, if pod already scheduled it will remain on node
         nodeSelectorTerms:
-        - matchExpression:  # meaning is if labeled key matches with any of the value ex. size=Large OR size= Medium it will schedule pod there
+        - matchExpressions:  # meaning is if labeled key matches with any of the value ex. size=Large OR size= Medium it will schedule pod there
           - key: size
             operator: In  # means having specifing key value
             values:
