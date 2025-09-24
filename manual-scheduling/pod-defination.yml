@@ -13,3 +13,4 @@ spec:
     - containerPort: 8080
   nodeName: w1  # this will cause pod schedule on w1 and scheduler will ignore this pod during scheling automatically
 # How to get apiVersion of any object
+# kubectl get pods --watch # watch use to see pod status continuously and update status if something changes
