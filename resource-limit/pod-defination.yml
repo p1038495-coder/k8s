@@ -1,12 +1,36 @@
 apiVersion: v1
 kind: Pod
 metadata:
-  name: nginx-pod
+  name: pod1
 spec:
   containers:
   - name: nginx
     image: nginx:1.14.2
     resources:  # resouce request set on container level
-      requests:
-        memory: "50Mi"
-        cpu: 1
+      requests:  # min resource required 
+        memory: "100Mi" # minimum this memory is allocated
+        cpu: 1 # minimum this cpu is allocated
+      limits:  # max resource it can utilized
+        memory: "100Mi"  # beyond > OOM ( out of memory ) kill 
+        cpu: 1 # beyound > can't use more cpu
+
+# by default no limit of cpu , memory set and pod can consume as much as resouce possible
+#
+# CPU BEHAVIOUR
+#
+# no request , no limit 
+# consume all cpu > not good
+#
+# no request, limit set
+# cpu request=cpu limit
+#
+# request set, limit set
+# above example > see cpu part
+#
+# request set, no limit
+# each pod gaurenteed min cpu
+# any pod can consume as many as cpu want
+#
+#
+# MEMORY BEHAVIOUR
+#
