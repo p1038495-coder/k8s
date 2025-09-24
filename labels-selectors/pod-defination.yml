@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod
+  labels:
+    env: production
+    app: nginx
+    tier: front-end
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.14.2
+    ports:
+    - containerPort: 8080
+
+# How to get apiVersion of any object
+
+# Fileter app using selector
+# kubectl get pods --selector app=nginx
+
+
