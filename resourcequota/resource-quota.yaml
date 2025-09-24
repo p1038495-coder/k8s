@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: compute-quota
+  namespace: dev # allocating below spec to this ns
+
+spec:
+  hard:
+    pods: "10" # allocatable  max pod 
+    requests.cpu: "4" # min cpu assign to ns
+    requests.memory: "4" # min memory assign to ns
+    limits.cpu: "10" # max cpu allowed
+    limits.memory: 10Gi # max memory allowed
