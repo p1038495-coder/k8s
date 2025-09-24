@@ -1,0 +1,44 @@
+#root@cp:~/k8s/taints-toleration# kubectl taint node w2 app=blue:NoSchedule
+#node/w2 tainted
+#root@cp:~/k8s/taints-toleration#
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod
+  labels:
+    environment: production
+    app: nginx
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.14.2
+    ports:
+    - containerPort: 8080
+  tolerations:
+  - key: app
+    operator: "Equal"
+    value: blue
+    effect: NoSchedule
+
+
+#taint applied on node
+#toleration applied on pod
+# Three taint effect
+#noSchedule > Will not schedule pod on node
+#preferNoSchedule > prefered not to schedule but not guarenteed
+#NoExecute > no new pod will schedule and if existing pod is available with no toleration will get evicts from node
+#
+#taints and toleration do tell pod to go on perticular node instead if pod come on not if schedular placed then it will allow if toleration set
+#
+#
+#schedular does not schedule any pod on master node
+#root@cp:~/k8s/taints-toleration# kubectl get nodes
+#NAME   STATUS   ROLES           AGE    VERSION
+#cp     Ready    control-plane   4d2h   v1.31.13
+#w1     Ready    worker          3d9h   v1.31.13
+#w2     Ready    worker          3d9h   v1.31.13
+#root@cp:~/k8s/taints-toleration# kubectl describe node cp | grep Taint
+#Taints:             node-role.kubernetes.io/control-plane:NoSchedule
+#root@cp:~/k8s/taints-toleration#
+
