@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: myapp-rs
+  labels:
+    app: myapp-rs-label
+    type: front-end
+spec:
+  replicas: 5 #kubectl scale --replicas=8 -f rs.yml (command will override entry in this file)
+  selector:
+    matchLabels:
+      type: front-end  # such more options are available in rs that rc don't have
+  template:
+    metadata:
+      name: nginx-pod
+      labels:
+        type: front-end #only one label match will ensure desired replica should present
+        app: myapp
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.14.2
+
+#root@cp:~/k8s/labels-selectors# kubectl apply -f rs.yml
+#replicaset.apps/myapp-rs created
+#root@cp:~/k8s/labels-selectors#
+#root@cp:~/k8s/labels-selectors# kubectl get pods
+#NAME             READY   STATUS    RESTARTS   AGE
+#myapp-rs-45nh4   1/1     Running   0          6s # this pod deleted below
+#myapp-rs-mhgq4   1/1     Running   0          6s
+#myapp-rs-nr6rt   1/1     Running   0          6s
+#myapp-rs-rvj5w   1/1     Running   0          6s
+#myapp-rs-xxg9h   1/1     Running   0          6s
+#nginx-pod        1/1     Running   0          121m
+#root@cp:~/k8s/labels-selectors# kubectl delete pod myapp-rs-45nh4
+#pod "myapp-rs-45nh4" deleted
+#root@cp:~/k8s/labels-selectors# kubectl get pods
+#NAME             READY   STATUS    RESTARTS   AGE
+#myapp-rs-45mlb   1/1     Running   0          3s  # this pod added automatically due to rs
+#myapp-rs-mhgq4   1/1     Running   0          32s
+#myapp-rs-nr6rt   1/1     Running   0          32s
+#myapp-rs-rvj5w   1/1     Running   0          32s
+#myapp-rs-xxg9h   1/1     Running   0          32s
+#nginx-pod        1/1     Running   0          122m
+#root@cp:~/k8s/labels-selectors#
+
