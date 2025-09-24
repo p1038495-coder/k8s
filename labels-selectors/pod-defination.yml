@@ -17,5 +17,8 @@ spec:
 
 # Fileter app using selector
 # kubectl get pods --selector app=nginx
+#
+# define multiple labels
+# controlplane ~ ➜  kubectl get pod --selector env=prod,bu=finance,tier=frontend -A 
 
 
