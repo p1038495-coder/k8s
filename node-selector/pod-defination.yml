@@ -1,0 +1,12 @@
+#root@cp:~/k8s/node-selector# kubectl label node w1 key=value
+#node/w1 labeled
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod
+spec:
+  nodeSelector:
+    key: value # pod will get schedule on w1 only 
+  containers:
+  - name: nginx
+    image: nginx:1.14.2
