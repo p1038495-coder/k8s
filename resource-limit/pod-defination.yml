@@ -15,7 +15,7 @@ spec:
         cpu: 1 # beyound > can't use more cpu
 
 # by default no limit of cpu , memory set and pod can consume as much as resouce possible
-#
+#-----------------------------------------------------------------------------------------
 # CPU BEHAVIOUR
 #
 # no request , no limit 
@@ -31,6 +31,20 @@ spec:
 # each pod gaurenteed min cpu
 # any pod can consume as many as cpu want
 #
+#-----------------------------------------------------------------------------------------
 #
 # MEMORY BEHAVIOUR
+# no request , no limit 
+# one pod can consume all memory
+# other pod in this case can't schedule
 #
+# no request, limit set
+# memory request = memory limit
+#
+# request set, limit set
+# above example > see memory part
+#
+# request set, no limit
+# each pod gaurenteed minimum memory
+# any pod can consume as many as memory want
+# 
