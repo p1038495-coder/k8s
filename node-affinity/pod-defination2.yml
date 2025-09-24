@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod
+spec:
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution: #label should match during schedule only if pod already scheduled it will remain on node
+        nodeSelectorTerms:
+        - matchExpression: 
+          - key: size
+            operator: Exists  # means no need to have value schedule pod only if label with key matched
+  containers:
+  - name: nginx
+    image: nginx:1.14.2
