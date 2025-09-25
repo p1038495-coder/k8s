@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-custom-scheduler1
+  namespace: kube-system
+spec:
+  containers:
+  - name: kube-scheduler
+    image: docker.io/tushar27799/my-kube-scheduler
+    command:
+    - kube-scheduler
+    - --kubeconfig=/etc/kubernetes/scheduler.conf
+    - --config=/etc/kubernetes/my-scheduler-config.yaml
+    volumeMounts:
+    - name: scheduler-config
+      mountPath: /etc/kubernetes/my-scheduler-config.yaml
+      subPath: my-scheduler-config.yaml
+    - name: scheduler-kubeconfig
+      mountPath: /etc/kubernetes/scheduler.conf
+      subPath: scheduler.conf
+  volumes:
+  - name: scheduler-config
+    hostPath:
+      path: /root/k8s/multiple-schedulers/my-scheduler-config.yaml  # or /etc/kubernetes/my-scheduler-config.yaml on host
+      type: File
+  - name: scheduler-kubeconfig
+    hostPath:
+      path: /etc/kubernetes/scheduler.conf
+      type: File
+
