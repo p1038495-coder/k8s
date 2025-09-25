@@ -1,0 +1,24 @@
+# Default path of static pod yaml file > (pod-manifest-path) /etc/kubernetes/manifests
+# only pod will create as static no deploment , rs possible
+# because kubelet only understand pod and works on pod level
+#
+# second way to define path of static pod
+# Below config is path inside kubelet.service > /var/lib/kubelet/config.yaml
+# --config=kubeconfig.yaml
+# and in kubeconfig.yaml mention below
+# staticPodPath: /etc/kubernetes/manifests
+#
+#use to deploy k8s control plane components
+#
+#
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod
+  labels:
+    environment: production
+    app: nginx
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.14.2
