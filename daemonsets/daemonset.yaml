@@ -1,0 +1,66 @@
+# copy of  pod on each node , if new node added copy get added
+# node remove copy removed
+# application - monitoring pod, logging solution
+# kube-proxy is daemonset
+# calico networking solution
+
+#apiVersion: apps/v1
+#kind: DaemonSet
+#metadata:
+#  name: monitoring-daemon
+#spec: 
+#  selector:
+#    matchLabels:
+#      app: monitoring-agent
+#  template:
+#    metadata:
+#      labels:
+#        app: monitoring-agent
+#   spec:
+#      containers:
+#      - name: monitoring-agent
+#        image: httpd
+
+#root@cp:~/k8s/daemonsets# kubectl get pod 
+#NAME                      READY   STATUS              RESTARTS      AGE
+#monitoring-daemon-vfdks   0/1     ContainerCreating   0             8s
+#monitoring-daemon-wtlm2   0/1     ContainerCreating   0             8s
+#myapp-rs-45mlb            1/1     Running             2 (44m ago)   16h
+#myapp-rs-mhgq4            1/1     Running             2 (44m ago)   16h
+#myapp-rs-nr6rt            1/1     Running             2 (44m ago)   16h
+#myapp-rs-rvj5w            1/1     Running             2 (44m ago)   16h
+#myapp-rs-xxg9h            1/1     Running             2 (44m ago)   16h
+#nginx-pod                 1/1     Running             2 (44m ago)   14h
+#pod1                      1/1     Running             1 (44m ago)   11h
+#root@cp:~/k8s/daemonsets# vi daemonset.yaml
+#root@cp:~/k8s/daemonsets# vi daemonset.yaml
+#root@cp:~/k8s/daemonsets# kubectl get pod -o wide
+#NAME                      READY   STATUS    RESTARTS      AGE   IP             NODE   NOMINATED NODE   READINESS GATES
+#monitoring-daemon-vfdks   1/1     Running   0             50s   10.10.192.10   w2     <none>           <none>
+#monitoring-daemon-wtlm2   1/1     Running   0             50s   10.10.240.10   w1     <none>           <none>
+#myapp-rs-45mlb            1/1     Running   2 (45m ago)   16h   10.10.240.8    w1     <none>           <none>
+#myapp-rs-mhgq4            1/1     Running   2 (45m ago)   16h   10.10.192.6    w2     <none>           <none>
+#myapp-rs-nr6rt            1/1     Running   2 (45m ago)   16h   10.10.192.7    w2     <none>           <none>
+#myapp-rs-rvj5w            1/1     Running   2 (45m ago)   16h   10.10.240.4    w1     <none>           <none>
+#myapp-rs-xxg9h            1/1     Running   2 (45m ago)   16h   10.10.192.9    w2     <none>           <none>
+#nginx-pod                 1/1     Running   2 (45m ago)   14h   10.10.240.5    w1     <none>           <none>
+#pod1                      1/1     Running   1 (45m ago)   11h   10.10.192.5    w2     <none>           <none>
+#root@cp:~/k8s/daemonsets# 
+
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: elasticsearch
+  namespace: kube-system
+spec:
+  selector:
+    matchLabels:
+      app: fluentd   # match with pod template labels
+  template:
+    metadata:
+      labels:
+        app: fluentd
+    spec:
+      containers:
+      - name: monitoring-agent
+        image: registry.k8s.io/fluentd-elasticsearch:1.20 
