@@ -1,0 +1,22 @@
+# priority range > jobs, critical app, databases =  -2,147,483.648 to 1,000,000,000
+# priority range > kubernetes component = 1,000,000,000 2,000,000,000
+#
+#root@cp:~/k8s/priority-classes# kubectl get priorityclass
+#NAME                      VALUE        GLOBAL-DEFAULT   AGE
+#system-cluster-critical   2000000000   false            4d19h
+#system-node-critical      2000001000   false            4d19h
+#root@cp:~/k8s/priority-classes#
+#
+#
+
+
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: high-priority
+value: 1000000000
+description: "Priority class for mission critical pods" #optional field
+globalDefault: true # if priority not defined on pod then by default it will be 0 and is define by this parameter here
+#preemptionPolicy: PreemptLowerPriority # if this not set value will be by default PreemptLowerPriority and this will cause low priority pod kill and hight priority pod schedule on node if no resources for that high priority pod is available
+preemptionPolicy: never # this will cause pod with any priority until node resources become available 
+
