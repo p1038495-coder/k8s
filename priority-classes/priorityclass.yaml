@@ -16,7 +16,7 @@ metadata:
   name: high-priority
 value: 1000000000
 description: "Priority class for mission critical pods" #optional field
-globalDefault: true # if priority not defined on pod then by default it will be 0 and is define by this parameter here
+globalDefault: true # if priority not defined on pod then by default it will be 0 and is define by this default priority fir all pod   here
 #preemptionPolicy: PreemptLowerPriority 
 # if this not set value will be by default PreemptLowerPriority 
 # and this will cause low priority pod kill and hight priority pod schedule on node
