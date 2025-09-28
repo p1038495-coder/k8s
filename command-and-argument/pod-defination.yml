@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod-for-command-and-arg
+  labels:
+    environment: production
+    app: nginx
+spec:
+  containers:
+  - name: nginx-container
+    image: nginx
+    command: ["override-entrypoint-instruction-putting-here"]
+    args: ["10"]   # override the command used by entrypoint in dockeimage
+
+    
